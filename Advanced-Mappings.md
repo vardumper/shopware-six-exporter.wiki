@@ -18,7 +18,7 @@ function map_language($value, int $user_id, array $user, $default = null) : stri
             'DE' => '359791dbc2014d29b2f486de5d92d496', // german language uuid taken from Shopwares' language table
             'FR' => '8fbb88a187404f0fb00233708d648ee3', // french language uuid taken from Shopwares' language table
         ];
-        // no billing country given, default to germany language
+        // no billing country given, default to german language
         if (empty($value)) {
             return !empty($default) ? $default : $map['DE'];
         }
@@ -28,6 +28,37 @@ function map_language($value, int $user_id, array $user, $default = null) : stri
             return $map[$value];
         }
         
-        // all else default to German language
-        return $map['DE'];
+        // all else default to german language
+        return !empty($default) ? $default : $map['DE'];
     }
+```
+
+### Mapping countries
+In the same way, you need to tell Shopware, which Country ID any given address is belonging to:
+
+```
+add_filter('shopware_six_exporter_filter_customer_defaultBillingAddress_countryId', 'map_country', 15, 4);
+add_filter('shopware_six_exporter_filter_customer_defaultShippingAddress_countryId', 'map_country', 15, 4);
+function map_country($value, int $user_id, array $user) : string
+    {
+        $settings = json_decode(get_option(Plugin::SETTINGS_KEY), true);
+        $default = $settings['customerDefaultCountryId'];
+
+        $map =[
+            'DE' => 'a0ac9c9b88024f4ea4230697158b9c01',
+            'CH' => '3667a6331f7141fdacf9aa2dbd2c61de',
+            'AT' => '7deabf41ba494c8ba376c72cb708f342',
+            'IT' => 'cd2bb4721f20471d8f2b22ec8a028b97',
+            // and so on...
+        ];
+        
+        if ( !is_string($value) || is_null($value) || strlen($value) !== 2 ) {
+            return !empty($default) ? $default : $map['DE'];
+        }
+        
+        if (array_key_exists($value, $map)) {
+            return $map[$value];
+        }
+        return !empty($default) ? $default : $map['DE'];
+    }
+```

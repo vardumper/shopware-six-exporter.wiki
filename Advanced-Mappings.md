@@ -1,0 +1,3 @@
+Every WooCommerce site is different. Different plugins, extensions you made, custom fields and so on. Also, requirements for your new Shopware store may vary. Which sales channels are you mapping customers into? Which WooCommerce payment method matches which Shopware payment method?  In order to address these specific, individual requirements for your setup, I added a whole lot of filters one can hook into.
+
+In order to hook into these filters you simply place calls to `add_filter` in your Wordpress Themes functions.php

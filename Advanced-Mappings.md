@@ -65,8 +65,8 @@ function map_country($value, int $user_id, array $user) : string
     }
 ```
 
-### Mapping Sales Channels by Country
-
+### Mapping Sales Channels by Billing Country
+Let's say we want to assign and lock customers into distinct sales channels, based on their WooCommerce billing country, you would do it like this:
 ```
 add_filter('shopware_six_exporter_filter_customer_boundSalesChannelId', 'map_sales_channel_by_billing_country', 15, 4);
 add_filter('shopware_six_exporter_filter_customer_salesChannelId', 'map_sales_channel_by_billing_country', 15, 4);
@@ -92,3 +92,4 @@ function map_sales_channel_by_billing_country($value, int $user_id, array $user,
         return !empty($default) ? $default : $map['DE'];
 }
 ```
+Likewise, you would check against the shipping country or any other criteria of your choice.
